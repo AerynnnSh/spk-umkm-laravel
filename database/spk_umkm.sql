@@ -9,6 +9,9 @@
 -- Cara impor (Windows, dari folder proyek):
 --   mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS spk_umkm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 --   mysql -u root -p spk_umkm < database\spk_umkm.sql
+--   php artisan migrate
+-- (Langkah migrate WAJIB setelah impor: menambahkan tabel periodes
+--  dan memasukkan data hasil impor ke Periode 2026 yang aktif.)
 --
 -- Akun demo (ganti password sebelum dipakai serius):
 --   Admin   : admin@spk.local   / admin123

@@ -49,7 +49,9 @@
     </div>
 </div>
 
-@include('kriteria._form', ['editKriteria' => $editKriteria ?? null])
+@if($isAdmin)
+    @include('kriteria._form', ['editKriteria' => $editKriteria ?? null])
+@endif
 
 <div class="card">
     <h3>Rumus yang dipakai (SAW)</h3>

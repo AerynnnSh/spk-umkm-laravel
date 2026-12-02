@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\RefreshesHasilPerhitungan;
+use App\Models\ActivityLog;
 use App\Models\Alternatif;
 use App\Models\HasilPerhitungan;
 use App\Models\Kriteria;
 use App\Models\MatriksKeputusan;
 use App\Models\PerbandinganAhp;
+use App\Models\Periode;
 use Database\Seeders\AhpSeeder;
 use Database\Seeders\AlternatifSeeder;
 use Database\Seeders\HasilPerhitunganSeeder;
@@ -16,7 +18,6 @@ use Database\Seeders\MatriksSeeder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -123,30 +124,43 @@ class KriteriaController extends Controller
     }
 
     /**
-     * Reset ke data awal dari file Excel: kosongkan semua tabel domain
-     * (BUKAN users) lalu jalankan ulang 5 seeder terkait. Seeder
-     * memakai updateOrCreate sehingga aman dijalankan ulang.
+     * Reset ke data awal dari file Excel: kosongkan data PERIODE AKTIF
+     * saja (BUKAN users, dan BUKAN periode lain — history tahun lalu
+     * tetap tersimpan), lalu jalankan ulang 5 seeder terkait. Seeder
+     * memakai updateOrCreate sehingga aman dijalankan ulang, dan data
+     * baru masuk ke periode aktif lewat hook BelongsToPeriode.
      */
     public function reset(): RedirectResponse
     {
-        // Urutan aman FK: anak dulu, lalu induk. FK checks dimatikan
-        // sementara agar TRUNCATE tidak ditolak relasi antar tabel.
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
-        HasilPerhitungan::truncate();
-        MatriksKeputusan::truncate();
-        PerbandinganAhp::truncate();
-        Alternatif::truncate();
-        Kriteria::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+        $tahun = Periode::aktif()?->tahun ?? '';
 
-        Artisan::call('db:seed', ['--class' => KriteriaSeeder::class]);
-        Artisan::call('db:seed', ['--class' => AlternatifSeeder::class]);
-        Artisan::call('db:seed', ['--class' => MatriksSeeder::class]);
-        Artisan::call('db:seed', ['--class' => AhpSeeder::class]);
-        Artisan::call('db:seed', ['--class' => HasilPerhitunganSeeder::class]);
+        // Hapus + seed ulang dibungkus tanpaLog: seeder membuat
+        // ratusan baris (60 UMKM, 300 nilai matriks, ...) — dicatat
+        // sebagai SATU baris "Reset data", bukan ratusan baris.
+        ActivityLog::tanpaLog(function () {
+            // Hapus data periode aktif saja (global scope membatasi query
+            // ke periode aktif). Urutan aman FK: anak dulu, lalu induk.
+            HasilPerhitungan::query()->delete();
+            MatriksKeputusan::query()->delete();
+            PerbandinganAhp::query()->delete();
+            Alternatif::query()->delete();
+            Kriteria::query()->delete();
+
+            Artisan::call('db:seed', ['--class' => KriteriaSeeder::class]);
+            Artisan::call('db:seed', ['--class' => AlternatifSeeder::class]);
+            Artisan::call('db:seed', ['--class' => MatriksSeeder::class]);
+            Artisan::call('db:seed', ['--class' => AhpSeeder::class]);
+            Artisan::call('db:seed', ['--class' => HasilPerhitunganSeeder::class]);
+        });
+
+        ActivityLog::catat(
+            'ubah',
+            'Data',
+            'Reset data Periode '.$tahun.' ke data awal dari file Excel (60 UMKM, 5 kriteria). Periode lain tidak berubah.',
+        );
 
         return redirect()->route('kriteria.index')
-            ->with('sukses', 'Data dikembalikan ke data awal dari file Excel: 60 UMKM dan 5 kriteria.');
+            ->with('sukses', 'Data periode '.$tahun.' dikembalikan ke data awal dari file Excel: 60 UMKM dan 5 kriteria. Periode lain tidak berubah.');
     }
 
     /**
@@ -157,9 +171,11 @@ class KriteriaController extends Controller
         return [
             'kode' => [
                 'required', 'string', 'max:10',
+                // Kode unik PER PERIODE (bukan global): periode baru
+                // boleh memakai kode yang sama dengan periode lama.
                 $kriteria
-                    ? Rule::unique('kriterias', 'kode')->ignore($kriteria->id)
-                    : 'unique:kriterias,kode',
+                    ? Rule::unique('kriterias', 'kode')->ignore($kriteria->id)->where('periode_id', Periode::idAktif())
+                    : Rule::unique('kriterias', 'kode')->where('periode_id', Periode::idAktif()),
             ],
             'nama' => ['required', 'string', 'max:255'],
             'skala_penilaian' => ['nullable', 'string', 'max:255'],
@@ -218,9 +234,15 @@ class KriteriaController extends Controller
 
         $ahp = $this->hitungBobotAHPDariDb($semua);
         if ($ahp !== null) {
-            foreach ($semua as $i => $kriteria) {
-                $kriteria->update(['bobot' => $ahp['weights'][$i]]);
-            }
+            // Bobot ditulis ulang dari hasil AHP — dibungkus tanpaLog
+            // supaya tidak tercatat 5 baris "Mengubah Kriteria ..."
+            // untuk satu aksi "Tambah kriteria" (yang sudah tercatat
+            // lewat event created kriteria barunya).
+            ActivityLog::tanpaLog(function () use ($semua, $ahp) {
+                foreach ($semua as $i => $kriteria) {
+                    $kriteria->update(['bobot' => $ahp['weights'][$i]]);
+                }
+            });
         }
 
         $this->refreshHasilPerhitungan();

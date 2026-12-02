@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AhpController;
 use App\Http\Controllers\AlternatifController;
 use App\Http\Controllers\AuthController;
@@ -7,6 +8,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KriteriaController;
 use App\Http\Controllers\MatriksController;
 use App\Http\Controllers\PerhitunganController;
+use App\Http\Controllers\PeriodeController;
+use App\Http\Controllers\PrioritasController;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -70,12 +73,27 @@ Route::middleware('auth')->group(function () {
     Route::get('/perhitungan/export-csv', [PerhitunganController::class, 'exportCsv'])->name('perhitungan.exportCsv');
     Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index');
 
-    // Kelola pengguna: hanya Admin
+    // Prioritas Pembinaan: UMKM Perlu Pembinaan (skor < 0,70),
+    // diurutkan dari skor terendah. Lihat semua peran; ranking SAW
+    // dan status Layak / Perlu Pembinaan tidak berubah.
+    Route::get('/prioritas-pembinaan', [PrioritasController::class, 'index'])->name('prioritas.index');
+
+    // Riwayat Periode (history tahunan): lihat semua peran (read-only);
+    // buat periode baru + ganti periode aktif hanya Admin.
+    Route::get('/periode', [PeriodeController::class, 'index'])->name('periode.index');
+    Route::get('/periode/{periode}', [PeriodeController::class, 'show'])->name('periode.show');
+    Route::middleware('role:admin')->group(function () {
+        Route::post('/periode', [PeriodeController::class, 'store'])->name('periode.store');
+        Route::post('/periode/{periode}/aktifkan', [PeriodeController::class, 'aktifkan'])->name('periode.aktifkan');
+    });
+
+    // Kelola pengguna + riwayat aktivitas: hanya Admin
     Route::middleware('role:admin')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+        Route::get('/aktivitas', [ActivityLogController::class, 'index'])->name('aktivitas.index');
     });
 
 });

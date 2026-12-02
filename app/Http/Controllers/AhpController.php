@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\RefreshesHasilPerhitungan;
+use App\Models\ActivityLog;
 use App\Models\Kriteria;
 use App\Models\PerbandinganAhp;
 use App\Services\SpkService;
@@ -125,15 +126,55 @@ class AhpController extends Controller
         $spk = new SpkService();
         $ahp = $spk->hitungBobotAHP($pairwise);
 
+        // Nilai lama (untuk log aktivitas): matriks + bobot + CR
+        // sebelum disimpan — sesudah simpan, yang lama sudah tertimpa.
+        $matriksLama = $this->bangunMatriksDariDb($kriterias);
+        $ahpLama = $spk->hitungBobotAHP($matriksLama);
+        $bobotLama = $kriterias->pluck('bobot', 'kode')->all();
+
         // Simpan matriks perbandingan + bobot baru ke kriterias.
-        foreach ($kriterias as $i => $kriteriaA) {
-            foreach ($kriterias as $j => $kriteriaB) {
-                PerbandinganAhp::updateOrCreate(
-                    ['kriteria_a_id' => $kriteriaA->id, 'kriteria_b_id' => $kriteriaB->id],
-                    ['nilai' => $pairwise[$i][$j]]
-                );
+        // Tanpa log per sel: 25 sel AHP + 5 bobot dicatat sebagai SATU
+        // baris log ringkasan di bawah (bukan 30 baris).
+        ActivityLog::tanpaLog(function () use ($kriterias, $pairwise, $ahp) {
+            foreach ($kriterias as $i => $kriteriaA) {
+                foreach ($kriterias as $j => $kriteriaB) {
+                    PerbandinganAhp::updateOrCreate(
+                        ['kriteria_a_id' => $kriteriaA->id, 'kriteria_b_id' => $kriteriaB->id],
+                        ['nilai' => $pairwise[$i][$j]]
+                    );
+                }
+                $kriteriaA->update(['bobot' => $ahp['weights'][$i]]);
             }
-            $kriteriaA->update(['bobot' => $ahp['weights'][$i]]);
+        });
+
+        // Satu baris log: perbandingan yang berubah + bobot yang berubah.
+        $perubahan = [];
+        $n = $kriterias->count();
+        for ($i = 0; $i < $n; $i++) {
+            for ($j = $i + 1; $j < $n; $j++) {
+                $lama = (float) $matriksLama[$i][$j];
+                $baru = (float) $pairwise[$i][$j];
+                if (abs($lama - $baru) > 0.0001) {
+                    $perubahan[$kriterias[$i]->kode.' vs '.$kriterias[$j]->kode] = [$lama, $baru];
+                }
+            }
+        }
+        foreach ($kriterias as $i => $kriteria) {
+            $lama = (float) ($bobotLama[$kriteria->kode] ?? 0);
+            $baru = (float) $ahp['weights'][$i];
+            if (abs($lama - $baru) > 0.0001) {
+                $perubahan['Bobot '.$kriteria->kode] = [$lama, $baru];
+            }
+        }
+        if ($perubahan !== []) {
+            $crLama = SpkService::bulatkan($ahpLama['cr']);
+            $crBaru = SpkService::bulatkan($ahp['cr']);
+            ActivityLog::catat(
+                'ubah',
+                'AHP',
+                'Mengubah perbandingan AHP — CR '.number_format($crLama, 4, ',', '.').' → '.number_format($crBaru, 4, ',', '.').'; bobot dan ranking dihitung ulang.',
+                $perubahan,
+            );
         }
 
         // Hitung ulang ranking dan refresh snapshot hasil_perhitungans.

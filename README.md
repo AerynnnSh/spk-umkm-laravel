@@ -18,9 +18,58 @@ Dibangun dengan **Laravel 11** (PHP 8.2+) sebagai proyek ujian kelompok
   dengan bobot hasil hitung dan Consistency Ratio (CR).
 - **Perhitungan** — normalisasi SAW dan skor tiap alternatif.
 - **Ranking** — peringkat akhir 60 UMKM, dari skor tertinggi ke terendah.
+- **Prioritas Pembinaan** — UMKM yang Perlu Pembinaan (skor SAW di
+  bawah 0,70), diurutkan dari skor terendah (prioritas 1 = skor
+  terendah). Ranking SAW dan status Layak / Perlu Pembinaan tidak
+  berubah; halaman ini hanya membalik urutan untuk yang perlu dibina,
+  lengkap dengan penjelasan di bawah tabel.
+- **Riwayat Periode** — history hasil perhitungan per tahun (setahun
+  sekali): perbandingan antar periode, ranking lengkap tiap periode,
+  dan pembuatan periode tahun baru (dengan opsi menyalin data periode
+  sebelumnya sebagai titik awal).
+- **Riwayat Aktivitas** — log perubahan data (khusus Admin): siapa
+  mengubah apa, kapan, dan nilai lama → nilai baru, untuk semua fitur
+  (Kriteria, Alternatif, Matriks, AHP, Bobot, Periode, User, Reset).
+  Aksi borongan (simpan AHP, simpan matriks, salin periode, reset)
+  tercatat sebagai satu baris ringkasan. Bisa difilter per fitur,
+  aksi, dan periode.
 - **Pengguna** — Admin dapat membuat dan menghapus akun pengguna.
 
-## Peran pengguna
+## Periode (history tahunan)
+
+Periode dibuat **setahun sekali**. Satu periode menyimpan data UMKM,
+bobot AHP, dan ranking SAW-nya sendiri.
+
+- **Periode aktif** adalah periode yang datanya tampil di semua halaman
+  (Dashboard, Kriteria, Alternatif, Matriks, AHP, Perhitungan,
+  Ranking). Nama periode aktif tampil di pojok kanan atas (chip
+  "Periode 2026" di topbar).
+- **Riwayat Periode** (menu Arsip di sidebar) menampilkan semua periode
+  beserta ringkasannya — jumlah UMKM, rata-rata skor SAW, jumlah Layak,
+  peringkat 1, dan CR AHP — dan ranking lengkap tiap periode (read-only).
+- **Buat periode baru** (Admin, dari halaman Riwayat): isi tahun, lalu
+  pilih "Salin dari periode" untuk menyalin seluruh data periode
+  sebelumnya sebagai titik awal (data sumber tetap utuh), atau biarkan
+  kosong untuk mulai dari nol. Centang "Jadikan periode aktif" bila
+  periode baru langsung dipakai.
+- **Ganti periode aktif** (Admin, tombol "Aktifkan" di Riwayat):
+  semua halaman langsung menampilkan data periode itu. Data periode
+  sebelumnya **tidak hilang** — tetap bisa dilihat di Riwayat.
+- **Reset ke data awal** (tombol di halaman Kriteria) hanya mereset
+  periode aktif; periode lain tidak berubah.
+- **Perhitungan tetap dinamis**: bobot AHP dihitung dari matriks
+  perbandingan, skor SAW dihitung dari bobot × nilai ternormalisasi —
+  setiap perubahan (perbandingan, bobot, data UMKM) menghitung ulang
+  ranking periode aktif saat itu juga, dan history periode lain tidak
+  ikut berubah.
+
+> **Database lama (sudah ada sebelum patch ini):** setelah menarik
+> perubahan ini, jalankan `php artisan migrate` sekali. Migrasi baru
+> membuat tabel `periodes`, menambahkan kolom `periode_id` ke 5 tabel
+> domain, dan memasukkan seluruh data yang sudah ada ke **Periode
+> 2026** (aktif) — tidak ada data yang berubah atau hilang. Bila
+> database dibuat dengan impor `database/spk_umkm.sql`, jalankan juga
+> `php artisan migrate` setelah impor (file SQL berisi skema lama).
 
 | Peran | Yang bisa dilakukan |
 |---|---|
@@ -100,6 +149,37 @@ mysql -u root -p spk_umkm < database\spk_umkm.sql
 (Masukkan password MySQL saat diminta. Bila MySQL XAMPP tanpa password,
 cukup tekan Enter.)
 
+> Setelah impor, jalankan `php artisan migrate` sekali: migrasi baru
+> menambahkan tabel `periodes` dan memasukkan data hasil impor ke
+> Periode 2026 (aktif). Tanpa langkah ini, menu Riwayat Periode tidak
+> bisa dibuka.
+>
+> File SQL tidak berisi tabel `migrations` (catatan migrasi Laravel),
+> jadi `migrate` pertama akan gagal dengan "Table 'users' already
+> exists". Isi dulu tabel itu lewat phpMyAdmin (tab SQL, database
+> `spk_umkm`) — perintah ini hanya mencatat bahwa 8 migrasi lama
+> sudah pernah jalan, data tidak disentuh:
+>
+> ```sql
+> CREATE TABLE IF NOT EXISTS migrations (
+>   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+>   migration VARCHAR(255) NOT NULL,
+>   batch INT NOT NULL
+> );
+> INSERT INTO migrations (migration, batch) VALUES
+> ('2026_11_29_000001_create_users_table', 1),
+> ('2026_11_29_000002_create_kriterias_table', 1),
+> ('2026_11_29_000003_create_alternatifs_table', 1),
+> ('2026_11_29_000004_create_matriks_keputusan_table', 1),
+> ('2026_11_29_000005_create_perbandingan_ahp_table', 1),
+> ('2026_11_29_000006_create_hasil_perhitungans_table', 1),
+> ('2026_11_29_000007_add_skala_penilaian_to_kriterias_table', 1),
+> ('2026_11_29_000008_nasabah_string_on_alternatifs_table', 1);
+> ```
+>
+> Setelah itu `php artisan migrate` hanya menjalankan migrasi baru
+> (periode + log aktivitas).
+
 **Opsi B — migrate + seed (cara Laravel biasa):**
 
 ```bat
@@ -169,7 +249,7 @@ database/
 public/
   css/app.css         Tampilan (tanpa Vite/npm)
   js/app.js           Interaksi (tanpa Vite/npm)
-  images/logo-upn.png Logo UPN Veteran Jawa Timur
+  images/logo-rumah-bumn.png, images/logo-bri.png  Logo di halaman login
 resources/views/      Blade: layout, login, dashboard, kriteria,
                       alternatif, matriks, ahp, perhitungan,
                       ranking, users
@@ -183,17 +263,27 @@ routes/web.php        Semua route (lihat daftar di bawah)
 - `/kriteria`, `/alternatif`, `/matriks`, `/ahp`, `/perhitungan`,
   `/ranking` — halaman SPK (login wajib).
 - `/alternatif/{id}` — detail satu UMKM (drill-down).
+- `/prioritas-pembinaan` — Prioritas Pembinaan: UMKM Perlu Pembinaan
+  (skor < 0,70) dari skor terendah; ranking SAW tidak berubah.
+- `/periode` — riwayat periode (history tahunan); `/periode/{id}` —
+  rincian satu periode (read-only). Buat periode baru (POST `/periode`)
+  dan aktifkan periode (POST `/periode/{id}/aktifkan`) khusus Admin.
 - `/users` — kelola pengguna (khusus Admin).
+- `/aktivitas` — riwayat aktivitas / log perubahan data (khusus Admin):
+  filter per fitur, aksi, dan periode; 25 baris per halaman. Log mulai
+  tercatat setelah migrasi `2026_12_02_000002` dijalankan — perubahan
+  sebelum itu tidak tercatat.
 
 Tidak ada route register/sign-up.
 
 ## Catatan desain
 
-Desain mengikuti prototype Space yang dibuat sebelumnya (prototype dipakai
-sebagai referensi tampilan): latar porcelain, hijau pine, aksen amber hanya
-untuk peringkat 1 dan momen kunci, font Manrope dan Plus Jakarta Sans,
-semua kartu full-width, dan footer satu baris
-"© Kelompok 7 SPK Paralel E" dengan logo UPN di kanan.
+Tampilan memakai tema biru modern: sidebar kiri bergradasi biru berisi
+menu Dashboard, alur perhitungan bernomor 1-6 (Kriteria sampai Ranking),
+dan Kelola Pengguna (Admin); topbar berisi judul halaman dan CR AHP;
+font Poppins (judul) dan Inter (teks); aksen emas hanya untuk peringkat 1.
+Halaman login tanpa foto, dengan logo Rumah BUMN Sidoarjo dan BRI.
+Tanpa footer; halaman login hanya berisi form login.
 CSS/JS polos di folder `public/`, tanpa Vite dan tanpa npm.
 
 ## Troubleshooting

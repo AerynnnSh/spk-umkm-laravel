@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\RefreshesHasilPerhitungan;
 use App\Models\Alternatif;
 use App\Models\Kriteria;
 use App\Models\MatriksKeputusan;
+use App\Models\Periode;
 use App\Services\SpkService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -194,9 +195,11 @@ class AlternatifController extends Controller
         $data = $request->validate([
             'kode' => [
                 'required', 'string', 'max:10',
+                // Kode unik PER PERIODE (bukan global): periode baru
+                // boleh memakai kode yang sama dengan periode lama.
                 $alternatif
-                    ? Rule::unique('alternatifs', 'kode')->ignore($alternatif->id)
-                    : 'unique:alternatifs,kode',
+                    ? Rule::unique('alternatifs', 'kode')->ignore($alternatif->id)->where('periode_id', Periode::idAktif())
+                    : Rule::unique('alternatifs', 'kode')->where('periode_id', Periode::idAktif()),
             ],
             'nama' => ['required', 'string', 'max:255'],
             'jenis_usaha' => ['required', 'string', 'max:255'],

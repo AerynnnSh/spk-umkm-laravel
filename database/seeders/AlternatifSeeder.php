@@ -20,7 +20,7 @@ class AlternatifSeeder extends Seeder
     {
         $data = [
             [
-                'kode' => 'A1',A1
+                'kode' => 'A1',
                 'nama' => 'Griya opak Airin',
                 'tanggal_daftar' => '2026-11-25',
                 'jenis_usaha' => 'KULINER',
@@ -34,7 +34,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A2',A2
+                'kode' => 'A2',
                 'nama' => 'CASTLE KITCHEN',
                 'tanggal_daftar' => '2026-11-25',
                 'jenis_usaha' => 'KULINER',
@@ -48,7 +48,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A3',A3
+                'kode' => 'A3',
                 'nama' => 'JANOKOPI',
                 'tanggal_daftar' => '2026-09-24',
                 'jenis_usaha' => 'KULINER',
@@ -62,7 +62,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A4',A4
+                'kode' => 'A4',
                 'nama' => 'Sarikriuk',
                 'tanggal_daftar' => '2026-08-06',
                 'jenis_usaha' => 'KULINER',
@@ -76,7 +76,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A5',A5
+                'kode' => 'A5',
                 'nama' => 'Hydro Feri Farm',
                 'tanggal_daftar' => '2026-07-19',
                 'jenis_usaha' => 'PERTANIAN',
@@ -90,7 +90,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A6',A6
+                'kode' => 'A6',
                 'nama' => 'Naura Savir Gemilang',
                 'tanggal_daftar' => '2026-07-11',
                 'jenis_usaha' => 'JASA',
@@ -104,7 +104,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BANK LAIN',
             ],
             [
-                'kode' => 'A7',A7
+                'kode' => 'A7',
                 'nama' => 'TOKO BU NUR',
                 'tanggal_daftar' => '2026-06-13',
                 'jenis_usaha' => 'FASHION',
@@ -118,7 +118,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A8',A8
+                'kode' => 'A8',
                 'nama' => 'Umik Atin produksi',
                 'tanggal_daftar' => '2026-06-11',
                 'jenis_usaha' => 'PERDAGANGAN',
@@ -132,7 +132,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A9',A9
+                'kode' => 'A9',
                 'nama' => 'Geprek Prapatan Jaya',
                 'tanggal_daftar' => '2026-05-24',
                 'jenis_usaha' => 'KULINER',
@@ -146,7 +146,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A10',A10
+                'kode' => 'A10',
                 'nama' => 'Kedai De\'wa',
                 'tanggal_daftar' => '2026-05-22',
                 'jenis_usaha' => 'KULINER',
@@ -160,7 +160,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A11',A11
+                'kode' => 'A11',
                 'nama' => 'IJEN NO COFFEE',
                 'tanggal_daftar' => '2026-05-06',
                 'jenis_usaha' => 'PERDAGANGAN',
@@ -174,7 +174,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BANK LAIN',
             ],
             [
-                'kode' => 'A12',A12
+                'kode' => 'A12',
                 'nama' => 'Tsedjoeta',
                 'tanggal_daftar' => '2026-04-28',
                 'jenis_usaha' => 'KULINER',
@@ -188,7 +188,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A13',A13
+                'kode' => 'A13',
                 'nama' => 'RaniStore',
                 'tanggal_daftar' => '2026-04-14',
                 'jenis_usaha' => 'FASHION',
@@ -202,7 +202,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A14',A14
+                'kode' => 'A14',
                 'nama' => 'DailyNuts Indonesia',
                 'tanggal_daftar' => '2026-04-12',
                 'jenis_usaha' => 'KULINER',
@@ -216,7 +216,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A15',A15
+                'kode' => 'A15',
                 'nama' => 'Santeara',
                 'tanggal_daftar' => '2026-03-08',
                 'jenis_usaha' => 'PERTANIAN',
@@ -230,7 +230,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A16',A16
+                'kode' => 'A16',
                 'nama' => 'Gado Gado Mama Nael',
                 'tanggal_daftar' => '2026-01-30',
                 'jenis_usaha' => 'KULINER',
@@ -244,7 +244,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A17',A17
+                'kode' => 'A17',
                 'nama' => 'Kopi Khantil & Healthy Food',
                 'tanggal_daftar' => '2025-12-23',
                 'jenis_usaha' => 'KULINER',
@@ -258,7 +258,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A18',A18
+                'kode' => 'A18',
                 'nama' => 'Madu Al Ghoniy',
                 'tanggal_daftar' => '2025-12-04',
                 'jenis_usaha' => 'PETERNAKAN',
@@ -272,7 +272,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A19',A19
+                'kode' => 'A19',
                 'nama' => 'Geprek Semangat',
                 'tanggal_daftar' => '2025-12-04',
                 'jenis_usaha' => 'KULINER',
@@ -286,7 +286,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A20',A20
+                'kode' => 'A20',
                 'nama' => 'PT Sinergi Selaras Inara',
                 'tanggal_daftar' => '2025-11-27',
                 'jenis_usaha' => 'CRAFT',
@@ -300,7 +300,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A21',A21
+                'kode' => 'A21',
                 'nama' => 'Sasicraft Handmade',
                 'tanggal_daftar' => '2025-11-21',
                 'jenis_usaha' => 'CRAFT',
@@ -314,7 +314,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A22',A22
+                'kode' => 'A22',
                 'nama' => 'Momyalmondkurma',
                 'tanggal_daftar' => '2025-11-06',
                 'jenis_usaha' => 'KULINER',
@@ -328,7 +328,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BANK LAIN',
             ],
             [
-                'kode' => 'A23',A23
+                'kode' => 'A23',
                 'nama' => 'Sambal bu kuni',
                 'tanggal_daftar' => '2025-10-28',
                 'jenis_usaha' => 'KULINER',
@@ -342,7 +342,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A24',A24
+                'kode' => 'A24',
                 'nama' => 'Pinet asesories',
                 'tanggal_daftar' => '2025-10-26',
                 'jenis_usaha' => 'CRAFT',
@@ -356,7 +356,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A25',A25
+                'kode' => 'A25',
                 'nama' => 'Depot sederhana',
                 'tanggal_daftar' => '2025-10-23',
                 'jenis_usaha' => 'KULINER',
@@ -370,7 +370,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A26',A26
+                'kode' => 'A26',
                 'nama' => 'MHTeams',
                 'tanggal_daftar' => '2025-10-17',
                 'jenis_usaha' => 'JASA',
@@ -384,7 +384,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A27',A27
+                'kode' => 'A27',
                 'nama' => 'Krisna Bakery',
                 'tanggal_daftar' => '2025-10-01',
                 'jenis_usaha' => 'KULINER',
@@ -398,7 +398,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BANK LAIN',
             ],
             [
-                'kode' => 'A28',A28
+                'kode' => 'A28',
                 'nama' => 'Dimsum Sumpit Bambu 29',
                 'tanggal_daftar' => '2025-09-29',
                 'jenis_usaha' => 'KULINER',
@@ -412,7 +412,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A29',A29
+                'kode' => 'A29',
                 'nama' => 'STproduction',
                 'tanggal_daftar' => '2025-09-18',
                 'jenis_usaha' => 'PETERNAKAN',
@@ -426,7 +426,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A30',A30
+                'kode' => 'A30',
                 'nama' => 'Jahit/permak',
                 'tanggal_daftar' => '2025-09-16',
                 'jenis_usaha' => 'JASA',
@@ -440,7 +440,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BANK LAIN',
             ],
             [
-                'kode' => 'A31',A31
+                'kode' => 'A31',
                 'nama' => 'ARNISA SHOP',
                 'tanggal_daftar' => '2025-09-15',
                 'jenis_usaha' => 'KULINER',
@@ -454,7 +454,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A32',A32
+                'kode' => 'A32',
                 'nama' => 'Bu De Re Te',
                 'tanggal_daftar' => '2025-09-11',
                 'jenis_usaha' => 'KULINER',
@@ -468,7 +468,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A33',A33
+                'kode' => 'A33',
                 'nama' => 'Fida cake\'n\'cookies',
                 'tanggal_daftar' => '2025-09-10',
                 'jenis_usaha' => 'KULINER',
@@ -482,7 +482,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A34',A34
+                'kode' => 'A34',
                 'nama' => 'Bu Nunuk catering',
                 'tanggal_daftar' => '2025-09-09',
                 'jenis_usaha' => 'KULINER',
@@ -496,7 +496,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A35',A35
+                'kode' => 'A35',
                 'nama' => 'HANTARANKU',
                 'tanggal_daftar' => '2025-09-08',
                 'jenis_usaha' => 'CRAFT',
@@ -510,7 +510,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A36',A36
+                'kode' => 'A36',
                 'nama' => 'Iin Salon',
                 'tanggal_daftar' => '2025-09-08',
                 'jenis_usaha' => 'JASA',
@@ -524,7 +524,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A37',A37
+                'kode' => 'A37',
                 'nama' => 'Sweetgift',
                 'tanggal_daftar' => '2025-09-08',
                 'jenis_usaha' => 'KULINER',
@@ -538,7 +538,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A38',A38
+                'kode' => 'A38',
                 'nama' => 'UMKM prambon/navly bakery & catering',
                 'tanggal_daftar' => '2025-09-08',
                 'jenis_usaha' => 'KULINER',
@@ -552,7 +552,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A39',A39
+                'kode' => 'A39',
                 'nama' => 'ballqish.id',
                 'tanggal_daftar' => '2025-09-08',
                 'jenis_usaha' => 'FASHION',
@@ -566,7 +566,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A40',A40
+                'kode' => 'A40',
                 'nama' => 'dnd\'s food',
                 'tanggal_daftar' => '2025-09-08',
                 'jenis_usaha' => 'KULINER',
@@ -580,7 +580,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A41',A41
+                'kode' => 'A41',
                 'nama' => 'CAMILAN EMAK',
                 'tanggal_daftar' => '2025-09-07',
                 'jenis_usaha' => 'KULINER',
@@ -594,7 +594,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A42',A42
+                'kode' => 'A42',
                 'nama' => 'Kedai27',
                 'tanggal_daftar' => '2025-09-07',
                 'jenis_usaha' => 'KULINER',
@@ -608,7 +608,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A43',A43
+                'kode' => 'A43',
                 'nama' => 'Al Faruq Catering',
                 'tanggal_daftar' => '2025-09-07',
                 'jenis_usaha' => 'KULINER',
@@ -622,7 +622,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A44',A44
+                'kode' => 'A44',
                 'nama' => 'Toko AN',
                 'tanggal_daftar' => '2025-09-07',
                 'jenis_usaha' => 'PERDAGANGAN',
@@ -636,7 +636,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A45',A45
+                'kode' => 'A45',
                 'nama' => 'Ihope',
                 'tanggal_daftar' => '2025-09-07',
                 'jenis_usaha' => 'PERDAGANGAN',
@@ -650,7 +650,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A46',A46
+                'kode' => 'A46',
                 'nama' => 'Vitta seblak bahagia',
                 'tanggal_daftar' => '2025-08-25',
                 'jenis_usaha' => 'KULINER',
@@ -664,7 +664,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A47',A47
+                'kode' => 'A47',
                 'nama' => '2 putri',
                 'tanggal_daftar' => '2025-08-19',
                 'jenis_usaha' => 'KULINER',
@@ -678,7 +678,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A48',A48
+                'kode' => 'A48',
                 'nama' => 'InFood Indah Jaya',
                 'tanggal_daftar' => '2025-08-12',
                 'jenis_usaha' => 'KULINER',
@@ -692,7 +692,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A49',A49
+                'kode' => 'A49',
                 'nama' => 'Maju Sentosa',
                 'tanggal_daftar' => '2025-08-12',
                 'jenis_usaha' => 'KULINER',
@@ -706,7 +706,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A50',A50
+                'kode' => 'A50',
                 'nama' => 'Kevinabyolshop',
                 'tanggal_daftar' => '2025-08-11',
                 'jenis_usaha' => 'FASHION',
@@ -720,7 +720,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A51',A51
+                'kode' => 'A51',
                 'nama' => 'SHABRINA PATISSERIE',
                 'tanggal_daftar' => '2025-07-30',
                 'jenis_usaha' => 'KULINER',
@@ -734,7 +734,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A52',A52
+                'kode' => 'A52',
                 'nama' => 'Dapoer VK',
                 'tanggal_daftar' => '2025-07-29',
                 'jenis_usaha' => 'KULINER',
@@ -748,7 +748,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A53',A53
+                'kode' => 'A53',
                 'nama' => 'Griya Kreatif Private',
                 'tanggal_daftar' => '2025-07-26',
                 'jenis_usaha' => 'FASHION',
@@ -762,7 +762,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A54',A54
+                'kode' => 'A54',
                 'nama' => 'Alifaah Collection',
                 'tanggal_daftar' => '2025-07-24',
                 'jenis_usaha' => 'CRAFT',
@@ -776,7 +776,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A55',A55
+                'kode' => 'A55',
                 'nama' => 'Ersani Joyo Berkah',
                 'tanggal_daftar' => '2025-07-23',
                 'jenis_usaha' => 'KULINER',
@@ -790,7 +790,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A56',A56
+                'kode' => 'A56',
                 'nama' => 'rumah_inaa',
                 'tanggal_daftar' => '2025-07-16',
                 'jenis_usaha' => 'KULINER',
@@ -804,7 +804,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A57',A57
+                'kode' => 'A57',
                 'nama' => 'CV Adikarya / Griya Batik Sri Rahayu',
                 'tanggal_daftar' => '2025-07-16',
                 'jenis_usaha' => 'FASHION',
@@ -818,7 +818,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A58',A58
+                'kode' => 'A58',
                 'nama' => 'dapur CaRaNay',
                 'tanggal_daftar' => '2025-07-15',
                 'jenis_usaha' => 'KULINER',
@@ -832,7 +832,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BELUM',
             ],
             [
-                'kode' => 'A59',A59
+                'kode' => 'A59',
                 'nama' => 'J&Z food Lamongan',
                 'tanggal_daftar' => '2025-07-11',
                 'jenis_usaha' => 'KULINER',
@@ -846,7 +846,7 @@ class AlternatifSeeder extends Seeder
                 'nasabah_pinjaman' => 'BRI',
             ],
             [
-                'kode' => 'A60',A60
+                'kode' => 'A60',
                 'nama' => 'Decak Handmade',
                 'tanggal_daftar' => '2025-07-11',
                 'jenis_usaha' => 'CRAFT',

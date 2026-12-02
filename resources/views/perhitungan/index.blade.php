@@ -65,6 +65,7 @@
     <div class="toolbar">
         <div class="search"><input type="search" id="cariRank" placeholder="Cari nama usaha atau kode" aria-label="Cari di ranking"></div>
         <div class="spacer"></div>
+        <a class="btn" href="{{ route('prioritas.index') }}">Prioritas Pembinaan</a>
         <a class="btn" href="{{ route('perhitungan.exportCsv') }}">Unduh ranking (CSV)</a>
     </div>
     <div class="tblwrap">
@@ -129,7 +130,7 @@
     {{-- Heatmap 10 besar --}}
     <div class="card" id="heatmapCard">
         <h3>Di kriteria mana tiap UMKM kuat atau lemah?</h3>
-        <p class="sub">Setiap sel adalah nilai ternormalisasi (R) 10 UMKM teratas pada tiap kriteria. Sel hijau gelap berarti nilainya mendekati maksimum kriterianya, sel pucat berarti jauh di bawahnya. Cari kolom yang pucat pada UMKM peringkat atas: di kriteria itulah pembinaan paling dibutuhkan.</p>
+        <p class="sub">Setiap sel adalah nilai ternormalisasi (R) 10 UMKM teratas pada tiap kriteria. Sel biru tua berarti nilainya mendekati maksimum kriterianya, sel pucat berarti jauh di bawahnya. Cari kolom yang pucat pada UMKM peringkat atas: di kriteria itulah pembinaan paling dibutuhkan.</p>
         <div class="tblwrap flat">
             <table>
                 <thead><tr><th class="ctr">Rank</th><th>UMKM</th>@foreach(($kriterias ?? []) as $k)<th class="num">{{ is_array($k) ? $k['kode'] : $k->kode }}<br>{{ is_array($k) ? ($k['nama'] ?? '') : $k->nama }}</th>@endforeach<th class="num">Skor SAW</th></tr></thead>
@@ -140,7 +141,7 @@
                             <td><span class="kode">{{ is_array($row) ? ($row['kode'] ?? '') : $row->kode }}</span> <span class="nm">{{ is_array($row) ? ($row['nama'] ?? '') : $row->nama }}</span></td>
                             @foreach((is_array($row) ? ($row['nilai'] ?? []) : $row->nilai) as $v)
                                 @php $alpha = $v <= 0 ? 0.03 : 0.08 + $v * 0.87; @endphp
-                                <td class="hm-cell" style="background: rgba(11, 92, 64, {{ number_format($alpha, 2, '.', '') }}); color: {{ $v >= 0.55 ? '#FFFFFF' : '#152420' }};">{{ number_format($v, 2, ',', '.') }}</td>
+                                <td class="hm-cell" style="background: rgba(37, 99, 235, {{ number_format($alpha, 2, '.', '') }}); color: {{ $v >= 0.55 ? '#FFFFFF' : '#0F1B3D' }};">{{ number_format($v, 2, ',', '.') }}</td>
                             @endforeach
                             <td class="num score">{{ number_format(($ranking[$loop->index]['skor'] ?? 0), 4, ',', '.') }}</td>
                         </tr>

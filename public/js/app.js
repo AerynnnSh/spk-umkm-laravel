@@ -417,3 +417,22 @@
   var toast = document.querySelector('.toast');
   if (toast) setTimeout(function () { toast.remove(); }, 5000);
 })();
+
+/* Sidebar mobile: buka/tutup lewat tombol menu, backdrop, dan Escape. */
+(function () {
+  'use strict';
+  var openBtn = document.getElementById('sidebarOpen');
+  var closeBtn = document.getElementById('sidebarClose');
+  var backdrop = document.getElementById('sidebarBackdrop');
+  if (!openBtn) return;
+  function setOpen(open) {
+    document.body.classList.toggle('sb-open', open);
+    if (backdrop) backdrop.hidden = !open;
+    openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  openBtn.addEventListener('click', function () { setOpen(true); });
+  if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+  if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100) setOpen(false); });
+})();
