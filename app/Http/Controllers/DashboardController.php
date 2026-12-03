@@ -53,6 +53,28 @@ class DashboardController extends Controller
         $top3 = array_slice($ranking, 0, 3);
         $top5 = array_slice($ranking, 0, 5);
 
+        // Data rincian per UMKM untuk kartu detail inline di dashboard
+        // (pola sama seperti PerhitunganController::indexData: kontribusi
+        // tampil per kriteria dari trait, dihitung dari bobot AHP presisi penuh).
+        $kontribusi = $data['kontribusi'];
+        $rankingById = [];
+        foreach ($ranking as $r) {
+            $rankingById[$r['id']] = $r;
+        }
+        $detailData = [];
+        foreach ($alternatifs as $alt) {
+            $detailData[$alt->id] = [
+                'kode' => $alt->kode,
+                'nama' => $alt->nama,
+                'jenis' => $alt->jenis_usaha,
+                'marketplace' => is_array($alt->marketplace) && $alt->marketplace ? implode(', ', $alt->marketplace) : '-',
+                'tanggal' => $alt->tanggal_daftar ? $alt->tanggal_daftar->format('d/m/Y') : '-',
+                'peringkat' => $rankingById[$alt->id]['peringkat'] ?? null,
+                'skor' => $rankingById[$alt->id]['skor'] ?? 0.0,
+                'baris' => $kontribusi[$alt->id] ?? [],
+            ];
+        }
+
         // KPI. Rata-rata dihitung dari SKOR TAMPIL (0,5803; dari skor
         // mentah pun 0,5803 pada data kanonis).
         $totalUmkm = count($ranking);
@@ -88,6 +110,7 @@ class DashboardController extends Controller
             'top3' => $top3,
             'top5' => $top5,
             'ranking' => $ranking,
+            'detailData' => $detailData,
             'kriterias' => $kriterias,
             'maks' => $data['maks'],
             'komposisi' => $komposisi,

@@ -4,7 +4,7 @@
 <div class="page-head">
     <div>
         <h1>Ranking UMKM Binaan</h1>
-        <p>Seluruh 60 UMKM diurutkan dari skor SAW tertinggi. Status Layak untuk skor 0,70 ke atas.</p>
+        <p>Seluruh {{ count($ranking ?? []) }} UMKM diurutkan dari skor SAW tertinggi. Status Layak untuk skor 0,70 ke atas.</p>
     </div>
 </div>
 @include('partials.steps')

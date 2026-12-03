@@ -32,6 +32,12 @@
             'rows' => $rows,
         ];
     }
+    // Nilai mentah per UMKM per kriteria (untuk popup sel heatmap),
+    // dicari lewat kode UMKM (bukan urutan baris).
+    $mentahByKode = [];
+    foreach (($matriksX ?? []) as $mx) {
+        $mentahByKode[is_array($mx) ? ($mx['kode'] ?? '') : $mx->kode] = is_array($mx) ? ($mx['nilai'] ?? []) : $mx->nilai;
+    }
 @endphp
 
 {{-- Langkah 1: normalisasi (R) --}}
@@ -131,6 +137,7 @@
     <div class="card" id="heatmapCard">
         <h3>Di kriteria mana tiap UMKM kuat atau lemah?</h3>
         <p class="sub">Setiap sel adalah nilai ternormalisasi (R) 10 UMKM teratas pada tiap kriteria. Sel biru tua berarti nilainya mendekati maksimum kriterianya, sel pucat berarti jauh di bawahnya. Cari kolom yang pucat pada UMKM peringkat atas: di kriteria itulah pembinaan paling dibutuhkan.</p>
+        <p class="hint">Klik sel untuk rincian nilai R-nya.</p>
         <div class="tblwrap flat">
             <table>
                 <thead><tr><th class="ctr">Rank</th><th>UMKM</th>@foreach(($kriterias ?? []) as $k)<th class="num">{{ is_array($k) ? $k['kode'] : $k->kode }}<br>{{ is_array($k) ? ($k['nama'] ?? '') : $k->nama }}</th>@endforeach<th class="num">Skor SAW</th></tr></thead>
@@ -139,9 +146,18 @@
                         <tr>
                             <td class="ctr rankno">{{ $loop->iteration }}</td>
                             <td><span class="kode">{{ is_array($row) ? ($row['kode'] ?? '') : $row->kode }}</span> <span class="nm">{{ is_array($row) ? ($row['nama'] ?? '') : $row->nama }}</span></td>
-                            @foreach((is_array($row) ? ($row['nilai'] ?? []) : $row->nilai) as $v)
-                                @php $alpha = $v <= 0 ? 0.03 : 0.08 + $v * 0.87; @endphp
-                                <td class="hm-cell" style="background: rgba(37, 99, 235, {{ number_format($alpha, 2, '.', '') }}); color: {{ $v >= 0.55 ? '#FFFFFF' : '#0F1B3D' }};">{{ number_format($v, 2, ',', '.') }}</td>
+                            @foreach((is_array($row) ? ($row['nilai'] ?? []) : $row->nilai) as $j => $v)
+                                @php
+                                    $kHm = $kriterias[$j] ?? null;
+                                    $kkHm = is_array($kHm) ? ($kHm['kode'] ?? '') : ($kHm->kode ?? '');
+                                    $knHm = is_array($kHm) ? ($kHm['nama'] ?? '') : ($kHm->nama ?? '');
+                                    $kodeHm = is_array($row) ? ($row['kode'] ?? '') : $row->kode;
+                                    $namaHm = is_array($row) ? ($row['nama'] ?? '') : $row->nama;
+                                    $mentahHm = $mentahByKode[$kodeHm][$j] ?? 0;
+                                    $maksHm = $maksList[$j] ?? 0;
+                                    $alpha = $v <= 0 ? 0.03 : 0.08 + $v * 0.87;
+                                @endphp
+                                <td class="hm-cell" role="button" tabindex="0" data-umkm="{{ $kodeHm }} {{ $namaHm }}" data-kriteria="{{ $kkHm }} {{ $knHm }}" data-r="{{ number_format($v, 4, '.', '') }}" data-mentah="{{ $mentahHm }}" data-maks="{{ $maksHm }}" title="Klik untuk rincian" style="background: rgba(37, 99, 235, {{ number_format($alpha, 2, '.', '') }}); color: {{ $v >= 0.55 ? '#FFFFFF' : '#0F1B3D' }};">{{ number_format($v, 2, ',', '.') }}</td>
                             @endforeach
                             <td class="num score">{{ number_format(($ranking[$loop->index]['skor'] ?? 0), 4, ',', '.') }}</td>
                         </tr>
@@ -155,20 +171,24 @@
     {{-- Grafik Top 10 --}}
     <div class="card" id="chartCard">
         <h3>Seberapa jauh jarak skor antar 10 besar?</h3>
+        <p class="hint">Klik bar untuk lihat rincian</p>
         <div id="chartTop10">
             @foreach(($top10 ?? []) as $idx => $item)
                 @php
                     $skor = is_array($item) ? ($item['skor'] ?? $item['nilai'] ?? 0) : ($item->skor ?? $item->nilai ?? 0);
                     $label = (is_array($item) ? ($item['kode'] ?? '') : $item->kode) . ' ' . (is_array($item) ? ($item['nama'] ?? '') : $item->nama);
                     $peringkat = is_array($item) ? ($item['peringkat'] ?? $idx + 1) : ($item->peringkat ?? $idx + 1);
+                    $idItem = is_array($item) ? ($item['id'] ?? $idx) : ($item->id ?? $idx);
                 @endphp
                 <span class="chart-name" title="{{ $label }}">{{ $label }}</span>
-                <span class="chart-track" aria-hidden="true"><span class="chart-fill{{ $peringkat == 1 ? ' top1' : '' }}" style="--w: {{ number_format(max(0, min(100, $skor * 100)), 1, '.', '') }}%; --i: {{ $idx }};"></span></span>
+                <span class="chart-track" role="button" tabindex="0" data-detail-id="{{ $idItem }}" title="Klik untuk lihat rincian {{ $label }}" aria-label="Lihat rincian {{ $label }}"><span class="chart-fill{{ $peringkat == 1 ? ' top1' : '' }}" aria-hidden="true" style="--w: {{ number_format(max(0, min(100, $skor * 100)), 1, '.', '') }}%; --i: {{ $idx }};"></span></span>
                 <span class="chart-val">{{ number_format($skor, 4, ',', '.') }}</span>
             @endforeach
         </div>
     </div>
 </div>
+
+@include('partials.info-modal')
 
 @push('scripts')
 <script>
@@ -254,6 +274,47 @@
     btn.addEventListener('click', function (ev) {
       ev.stopPropagation();
       bukaDetail(btn.getAttribute('data-detail-id'));
+    });
+  });
+  /* Grafik Top 10: klik bar (atau Enter/Space) membuka kartu rincian
+     yang sama dengan klik baris ranking. */
+  document.querySelectorAll('#chartTop10 .chart-track[data-detail-id]').forEach(function (bar) {
+    bar.addEventListener('click', function () { bukaDetail(bar.getAttribute('data-detail-id')); });
+    bar.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); bukaDetail(bar.getAttribute('data-detail-id')); }
+    });
+  });
+  /* Heatmap: klik sel (atau Enter/Space) membuka popup rincian sel —
+     UMKM, kriteria, nilai mentah, nilai maks, nilai R, persen dari maks. */
+  function fmtBilangan(x) {
+    var n = parseFloat(x);
+    if (isNaN(n)) return '-';
+    if (Number.isInteger(n)) return String(n);
+    return n.toFixed(2).replace('.', ',');
+  }
+  document.querySelectorAll('td.hm-cell[data-r]').forEach(function (sel) {
+    function bukaPopSel() {
+      if (!window.SpkInfo) return;
+      var r = parseFloat(sel.getAttribute('data-r')) || 0;
+      var mentah = sel.getAttribute('data-mentah');
+      var maks = sel.getAttribute('data-maks');
+      var pct = Math.max(0, Math.min(100, r * 100));
+      window.SpkInfo.open(
+        'Rincian sel heatmap',
+        sel.getAttribute('data-umkm') + ' — ' + sel.getAttribute('data-kriteria') + '. Nilai R = nilai mentah ÷ nilai maks; makin dekat 100% makin kuat di kriteria ini.',
+        [
+          ['UMKM', sel.getAttribute('data-umkm')],
+          ['Kriteria', sel.getAttribute('data-kriteria')],
+          ['Nilai mentah', fmtBilangan(mentah)],
+          ['Nilai maks kriteria', fmtBilangan(maks)],
+          ['Nilai R', fmtId(r)],
+          ['Persen dari maksimum', pct.toFixed(1).replace('.', ',') + '%'],
+        ]
+      );
+    }
+    sel.addEventListener('click', bukaPopSel);
+    sel.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); bukaPopSel(); }
     });
   });
   var btnTutup = document.getElementById('btnTutupDetail');
