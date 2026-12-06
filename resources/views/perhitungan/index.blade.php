@@ -71,7 +71,6 @@
     <div class="toolbar">
         <div class="search"><input type="search" id="cariRank" placeholder="Cari nama usaha atau kode" aria-label="Cari di ranking"></div>
         <div class="spacer"></div>
-        <a class="btn" href="{{ route('prioritas.index') }}">Prioritas Pembinaan</a>
         <a class="btn" href="{{ route('perhitungan.exportCsv') }}">Unduh ranking (CSV)</a>
     </div>
     <div class="tblwrap">

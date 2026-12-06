@@ -27,7 +27,7 @@
         ['label' => 'Ranking', 'route' => 'ranking.index', 'pattern' => 'ranking.*', 'icon' => 'trophy', 'desc' => 'Peringkat akhir UMKM binaan dari skor tertinggi.'],
     ];
     $isDashboard = request()->routeIs('dashboard');
-    $pageDesc = $isDashboard ? 'Ringkasan hasil penentuan prioritas UMKM binaan.' : (request()->routeIs('users.*') ? 'Kelola akun yang dapat mengakses aplikasi.' : (request()->routeIs('periode.*') ? 'History hasil perhitungan per tahun (setahun sekali).' : (request()->routeIs('aktivitas.*') ? 'Catatan perubahan data (tambah, ubah, hapus) beserta pelakunya.' : (request()->routeIs('prioritas.*') ? 'UMKM Perlu Pembinaan, diurutkan dari skor SAW terendah.' : ''))));
+    $pageDesc = $isDashboard ? 'Ringkasan hasil penentuan prioritas UMKM binaan.' : (request()->routeIs('users.*') ? 'Kelola akun yang dapat mengakses aplikasi.' : (request()->routeIs('periode.*') ? 'History hasil perhitungan per tahun (setahun sekali).' : (request()->routeIs('aktivitas.*') ? 'Catatan perubahan data (tambah, ubah, hapus) beserta pelakunya.' : '')));
     $periodeAktif = null;
     try { $periodeAktif = \App\Models\Periode::aktif(); } catch (\Throwable) { $periodeAktif = null; }
     foreach ($flowMenu as $m) { if (request()->routeIs($m['pattern'])) { $pageDesc = $m['desc']; } }
@@ -71,11 +71,6 @@
                     </li>
                 @endforeach
             </ol>
-
-            <a class="sb-link {{ request()->routeIs('prioritas.*') ? 'active' : '' }}" href="{{ route('prioritas.index') }}" @if(request()->routeIs('prioritas.*')) aria-current="page" @endif>
-                <span class="sb-ico">@include('partials.icon', ['name' => 'flag'])</span>
-                <span class="sb-text">Prioritas Pembinaan</span>
-            </a>
 
             <p class="sb-label">Arsip</p>
             <a class="sb-link {{ request()->routeIs('periode.*') ? 'active' : '' }}" href="{{ route('periode.index') }}" @if(request()->routeIs('periode.*')) aria-current="page" @endif>

@@ -9,7 +9,6 @@ use App\Http\Controllers\KriteriaController;
 use App\Http\Controllers\MatriksController;
 use App\Http\Controllers\PerhitunganController;
 use App\Http\Controllers\PeriodeController;
-use App\Http\Controllers\PrioritasController;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -72,11 +71,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/perhitungan', [PerhitunganController::class, 'index'])->name('perhitungan.index');
     Route::get('/perhitungan/export-csv', [PerhitunganController::class, 'exportCsv'])->name('perhitungan.exportCsv');
     Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index');
-
-    // Prioritas Pembinaan: UMKM Perlu Pembinaan (skor < 0,70),
-    // diurutkan dari skor terendah. Lihat semua peran; ranking SAW
-    // dan status Layak / Perlu Pembinaan tidak berubah.
-    Route::get('/prioritas-pembinaan', [PrioritasController::class, 'index'])->name('prioritas.index');
 
     // Riwayat Periode (history tahunan): lihat semua peran (read-only);
     // buat periode baru + ganti periode aktif hanya Admin.
