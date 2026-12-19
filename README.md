@@ -9,20 +9,20 @@ Dibangun dengan **Laravel 11** (PHP 8.2+) sebagai proyek ujian kelompok
 
 ## Fitur
 
-- **Dashboard** — KPI, tabel ranking, dan gambaran hasil perhitungan.
+- **Dashboard** — KPI, komposisi status, Top 5 prioritas, dan gambaran
+  hasil perhitungan. Kartu KPI, baris komposisi, dan Top 5 bisa diklik
+  untuk melihat rinciannya.
 - **Kriteria** — daftar 5 kriteria beserta bobot AHP dan sumber datanya.
 - **Alternatif (UMKM)** — daftar 60 UMKM Binaan, lengkap dengan drill-down
   per UMKM (kontribusi tiap kriteria terhadap skor).
 - **Matriks Keputusan** — nilai tiap UMKM pada tiap kriteria (60 x 5).
 - **Perbandingan AHP** — matriks perbandingan berpasangan 5 x 5, lengkap
   dengan bobot hasil hitung dan Consistency Ratio (CR).
-- **Perhitungan** — normalisasi SAW dan skor tiap alternatif.
-- **Ranking** — peringkat akhir 60 UMKM, dari skor tertinggi ke terendah.
-- **Prioritas Pembinaan** — UMKM yang Perlu Pembinaan (skor SAW di
-  bawah 0,70), diurutkan dari skor terendah (prioritas 1 = skor
-  terendah). Ranking SAW dan status Layak / Perlu Pembinaan tidak
-  berubah; halaman ini hanya membalik urutan untuk yang perlu dibina,
-  lengkap dengan penjelasan di bawah tabel.
+- **Perhitungan** — normalisasi SAW dan skor tiap alternatif, lengkap
+  dengan heatmap kontribusi yang bisa diklik dan ekspor CSV.
+- **Ranking** — peringkat akhir 60 UMKM, dari skor tertinggi ke terendah,
+  lengkap dengan status Layak (skor ≥ 0,70) atau Perlu Pembinaan.
+  Peringkat 1 adalah prioritas pertama untuk dibina.
 - **Riwayat Periode** — history hasil perhitungan per tahun (setahun
   sekali): perbandingan antar periode, ranking lengkap tiap periode,
   dan pembuatan periode tahun baru (dengan opsi menyalin data periode
@@ -112,7 +112,7 @@ dari folder proyek ini.
 ### 1. Masuk ke folder proyek
 
 ```bat
-cd C:\laragon\www\spk-umkm
+cd C:\laragon\www\spk-umkm-laravel
 ```
 
 (Sesuaikan dengan lokasi folder proyek di laptop Anda.)
@@ -235,24 +235,28 @@ http://127.0.0.1:8000
 ```
 app/
   Http/Controllers/   Auth, Dashboard, Kriteria, Alternatif, Matriks,
-                      Ahp, Perhitungan, Ranking, User
+                      Ahp, Perhitungan, Ranking, Periode,
+                      ActivityLog, User
   Http/Middleware/    RoleMiddleware (pembatas peran Admin/Manager)
   Models/             User, Kriteria, Alternatif, MatriksKeputusan,
-                      PerbandinganAhp, HasilPerhitungan
+                      PerbandinganAhp, HasilPerhitungan, Periode,
+                      ActivityLog
   Services/           SpkService (logika AHP + SAW)
 bootstrap/app.php     Registrasi middleware alias 'role'
 config/               app, database, session
 database/
-  migrations/         Skema 6 tabel
+  migrations/         10 file migrasi (8 tabel domain: users, kriterias,
+                      alternatifs, matriks_keputusan, perbandingan_ahp,
+                      hasil_perhitungans, periodes, activity_logs)
   seeders/            Data 60 UMKM, 5 kriteria, matriks, AHP, ranking
   spk_umkm.sql        File SQL siap impor (sama dengan migrate --seed)
 public/
   css/app.css         Tampilan (tanpa Vite/npm)
   js/app.js           Interaksi (tanpa Vite/npm)
-  images/logo-rumah-bumn.png, images/logo-bri.png  Logo di halaman login
-resources/views/      Blade: layout, login, dashboard, kriteria,
-                      alternatif, matriks, ahp, perhitungan,
-                      ranking, users
+  images/             Logo Rumah BUMN, BRI, UPN, dan foto hero
+resources/views/      Blade: layouts, auth, dashboard, kriteria,
+                      alternatif, matriks, ahp, perhitungan, ranking,
+                      periode, aktivitas, users, partials, pagination
 routes/web.php        Semua route (lihat daftar di bawah)
 ```
 
@@ -263,8 +267,7 @@ routes/web.php        Semua route (lihat daftar di bawah)
 - `/kriteria`, `/alternatif`, `/matriks`, `/ahp`, `/perhitungan`,
   `/ranking` — halaman SPK (login wajib).
 - `/alternatif/{id}` — detail satu UMKM (drill-down).
-- `/prioritas-pembinaan` — Prioritas Pembinaan: UMKM Perlu Pembinaan
-  (skor < 0,70) dari skor terendah; ranking SAW tidak berubah.
+- `/perhitungan/export-csv` — unduh hasil perhitungan dalam format CSV.
 - `/periode` — riwayat periode (history tahunan); `/periode/{id}` —
   rincian satu periode (read-only). Buat periode baru (POST `/periode`)
   dan aktifkan periode (POST `/periode/{id}/aktifkan`) khusus Admin.
